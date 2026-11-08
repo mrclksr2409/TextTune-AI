@@ -41,7 +41,7 @@ TextTune-AI/
 │   ├── js/texttune-media.js                  Mediathek: Dialoge, Massenablauf
 │   └── css/texttune-media.css                Styles für die Mediathek-Dialoge
 ├── lib/
-│   ├── plugin-update-checker/                Plugin Update Checker 5.7 (gebündelt)
+│   ├── plugin-update-checker/                Plugin Update Checker 6.0 (gebündelt)
 │   └── wp-backend-ui/                        Admin-Designsystem WP-Backend UI 1.0.2 (gebündelt, nicht ändern)
 └── wiki/                                     Quelle dieses Wikis
 ```

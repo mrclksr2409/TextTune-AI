@@ -3,6 +3,10 @@
 Die maßgebliche Fassung steht im [README](https://github.com/mrclksr2409/TextTune-AI#changelog).
 Für Versionen vor 1.0.5 gibt es keinen gepflegten Changelog.
 
+## 1.2.2 — 2026-11-08
+
+- **Geändert:** Plugin Update Checker auf v6.0 aktualisiert.
+
 ## 1.2.1 — 2026-10-10
 
 - **Neu:** Link **Wiki** in der Plugin-Zeile unter **Plugins → Installierte Plugins**.

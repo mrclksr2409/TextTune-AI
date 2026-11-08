@@ -303,6 +303,9 @@ GPL-2.0-or-later — [Lizenztext](https://www.gnu.org/licenses/gpl-2.0.html)
 
 ## Changelog
 
+### 1.2.2 — 2026-11-08
+- Geändert: Plugin Update Checker auf v6.0 aktualisiert.
+
 ### 1.2.1 — 2026-10-10
 - Added: "Wiki" link in the plugin row on the Plugins screen.
 - Changed: Author URI points to the GitHub profile.

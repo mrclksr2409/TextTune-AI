@@ -13,7 +13,7 @@
 
 Mitgelieferte Bibliotheken (im Ordner `lib/`, keine separate Installation nötig):
 
-- **[Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) 5.7** – Updates direkt aus GitHub
+- **[Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) 6.0** – Updates direkt aus GitHub
 - **WP-Backend UI 1.0.2** – gemeinsames Admin-Designsystem (Seitenkopf, Tabs, Formulare, Buttons).
   Liefern mehrere Plugins eine Kopie mit, wird automatisch die neueste geladen.
 

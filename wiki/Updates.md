@@ -1,7 +1,7 @@
 # Updates
 
 TextTune AI aktualisiert sich über den mitgelieferten
-[Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (Version 5.7) direkt aus
+[Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) (Version 6.0) direkt aus
 dem GitHub-Repository [mrclksr2409/TextTune-AI](https://github.com/mrclksr2409/TextTune-AI) – wie ein
 Plugin aus dem offiziellen Verzeichnis.
 
