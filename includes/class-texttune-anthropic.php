@@ -113,6 +113,14 @@ class TextTune_Anthropic {
             );
         }
 
+        // A cut-off answer would replace the text with an incomplete version.
+        if ( isset( $data['stop_reason'] ) && 'max_tokens' === $data['stop_reason'] ) {
+            return new WP_Error(
+                'texttune_anthropic_truncated',
+                __( 'Der Text ist zu lang, die Antwort des KI-Dienstes wurde abgeschnitten. Bitte optimiere ihn in kleineren Abschnitten.', 'texttune-ai' )
+            );
+        }
+
         return trim( $data['content'][0]['text'] );
     }
 

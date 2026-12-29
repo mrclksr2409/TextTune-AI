@@ -293,7 +293,8 @@ class TextTune_REST_API_Vision {
 
             switch ( $field ) {
                 case 'alt':
-                    update_post_meta( $attachment_id, '_wp_attachment_image_alt', sanitize_text_field( $new ) );
+                    // WordPress removes one level of slashes when saving.
+                    update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( sanitize_text_field( $new ) ) );
                     $applied[] = 'alt';
                     break;
                 case 'title':
@@ -313,7 +314,7 @@ class TextTune_REST_API_Vision {
 
         if ( ! empty( $post_data ) ) {
             $post_data['ID'] = $attachment_id;
-            wp_update_post( $post_data );
+            wp_update_post( wp_slash( $post_data ) );
         }
 
         return $applied;
