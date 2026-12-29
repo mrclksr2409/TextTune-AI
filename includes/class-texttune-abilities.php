@@ -383,7 +383,7 @@ class TextTune_Abilities {
             'paged'          => isset( $input['page'] ) ? (int) $input['page'] : 1,
         );
 
-        if ( ! isset( $input['missing_alt'] ) || $input['missing_alt'] ) {
+        if ( ! isset( $input['missing_alt'] ) || rest_sanitize_boolean( $input['missing_alt'] ) ) {
             $args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
                 'relation' => 'OR',
                 array(
@@ -427,7 +427,8 @@ class TextTune_Abilities {
 
         $fields    = ! empty( $input['fields'] ) ? $input['fields'] : $this->default_fields();
         $overwrite = isset( $input['overwrite_fields'] ) ? $input['overwrite_fields'] : array();
-        $save      = ! empty( $input['save'] );
+        // The schema check also accepts "false" as text.
+        $save      = isset( $input['save'] ) && rest_sanitize_boolean( $input['save'] );
 
         // Everything is checked before the paid request.
         if ( $overwrite && ! $save ) {
