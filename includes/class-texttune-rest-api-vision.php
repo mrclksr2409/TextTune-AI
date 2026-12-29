@@ -231,7 +231,7 @@ class TextTune_REST_API_Vision {
             if ( ! is_array( $overwrite_map ) ) {
                 $overwrite_map = array();
             }
-            $applied = $this->apply_fields( $attachment_id, $generated, $current, $overwrite_map );
+            $applied = self::apply_fields( $attachment_id, $generated, $current, $overwrite_map );
             $saved   = ! empty( $applied );
         }
 
@@ -265,7 +265,7 @@ class TextTune_REST_API_Vision {
      * @param array $overwrite_map { field => 'overwrite'|'keep' }
      * @return array list of fields that were actually written
      */
-    private function apply_fields( $attachment_id, $generated, $current, $overwrite_map ) {
+    public static function apply_fields( $attachment_id, $generated, $current, $overwrite_map ) {
         $applied    = array();
         $post_data  = array();
 

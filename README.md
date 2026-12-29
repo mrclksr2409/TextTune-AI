@@ -16,6 +16,7 @@ KI-gestützte Textoptimierung direkt im WordPress-Editor. Optimiere deine Beitr�
 - **Verschlüsselte API-Keys** — AES-256-CBC Verschlüsselung in der Datenbank
 - **Gutenberg + Classic Editor** — Funktioniert in beiden Editoren
 - **Undo-Support** — Änderungen lassen sich mit Strg+Z / Cmd+Z rückgängig machen
+- **KI-Zugriff (MCP)** — Alt-Texte und Textoptimierung über ein MCP-Plugin nutzen (WordPress 6.9+)
 - **Beta-Updates** — Optional Updates vom Branch `beta` statt `main` beziehen (Einstellungen → Updates)
 
 ---
@@ -269,6 +270,27 @@ Erfordert die WordPress-Berechtigung `edit_posts`.
 
 ---
 
+## KI-Zugriff (MCP)
+
+Ab WordPress 6.9 meldet TextTune AI seine Funktionen bei der Abilities API an. Ein MCP-Plugin wie [Easy MCP AI](https://docs.easymcpai.com/) stellt sie dann einer KI wie Claude zur Verfügung. TextTune AI selbst öffnet keinen zusätzlichen Zugang zur Website.
+
+| Ability | Zweck | Zugriff |
+|---|---|---|
+| `texttune/status-get` | Anbieter, Modelle, Prompts und ob ein API-Schlüssel hinterlegt ist (nur ja/nein) | Lesen |
+| `texttune/images-query` | Bilder der Mediathek auflisten, standardmäßig nur solche ohne Alt-Text | Lesen |
+| `texttune/image-analyze` | Vorschläge für Alt-Text, Titel, Beschriftung und Beschreibung, auf Wunsch gleich speichern | **Kostenpflichtig** |
+| `texttune/image-update` | Vorschläge oder eigene Texte am Bild speichern | Schreiben |
+| `texttune/text-optimize` | Text mit dem Prompt eines Inhaltstyps optimieren, speichert nichts | **Kostenpflichtig** |
+
+- **Kosten und Datenschutz:** Jeder Aufruf der kostenpflichtigen Funktionen ist eine Anfrage über deinen API-Schlüssel und sendet das Bild samt Dateiname bzw. den Text an OpenAI oder Anthropic.
+- **Vorhandene Texte bleiben erhalten:** Befüllte Felder werden nur ersetzt, wenn die KI sie ausdrücklich zum Überschreiben angibt. Der alte Wert lässt sich dann nicht wiederherstellen.
+- **Rechte:** wie im Backend – `manage_options` für den Status, `upload_files` für Bilder (Analysieren und Speichern zusätzlich mit Bearbeitungsrecht für das Bild), `edit_posts` für Texte.
+- Der API-Schlüssel wird nie ausgegeben und kann hierüber nicht geändert werden.
+
+In Easy MCP AI schaltest du die Funktionen unter **Easy MCP AI → Tools** ein und aus; standardmäßig sind nur die beiden Lesefunktionen automatisch an.
+
+---
+
 ## Dateistruktur
 
 ```
@@ -280,6 +302,7 @@ TextTune-AI/
 │   ├── class-texttune-encryption.php    # API-Key-Verschlüsselung
 │   ├── class-texttune-settings.php      # Einstellungsseite
 │   ├── class-texttune-rest-api.php      # REST API Endpoint
+│   ├── class-texttune-abilities.php     # KI-Zugriff (Abilities API)
 │   ├── class-texttune-openai.php        # OpenAI Client
 │   └── class-texttune-anthropic.php     # Anthropic Client
 ├── assets/
@@ -302,6 +325,11 @@ TextTune-AI/
 GPL-2.0-or-later — [Lizenztext](https://www.gnu.org/licenses/gpl-2.0.html)
 
 ## Changelog
+
+### 1.3.0 — 2026-12-29
+- Neu: KI-Zugriff (MCP) — Bilder ohne Alt-Text finden, Bilder analysieren, Bild-Metadaten speichern und Texte optimieren über die WordPress Abilities API (ab WordPress 6.9), z. B. mit einem MCP-Plugin.
+- Behoben: Wird die Antwort der KI wegen Überlänge abgeschnitten, erscheint eine Fehlermeldung, statt den Text durch die unvollständige Fassung zu ersetzen.
+- Behoben: Backslashes in Alt-Text, Titel, Beschriftung und Beschreibung gehen beim Speichern der Bildanalyse nicht mehr verloren.
 
 ### 1.2.2 — 2026-11-08
 - Geändert: Plugin Update Checker auf v6.0 aktualisiert.

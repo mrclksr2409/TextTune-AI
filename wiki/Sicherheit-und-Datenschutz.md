@@ -9,6 +9,7 @@
 | Button **Bild analysieren**, Zeilenaktion in der Mediathek | Bearbeitungsrecht für den jeweiligen Anhang (`edit_post`) |
 | Massenaktion in der Mediathek | `upload_files` |
 | `POST /analyze-image` | `upload_files` **und** `edit_post` für den Anhang |
+| [KI-Zugriff (MCP)](KI-Zugriff) | Status `manage_options`, sonst wie die REST-Endpunkte |
 
 Schutz gegen fremd ausgelöste Anfragen (CSRF):
 
@@ -44,13 +45,14 @@ Was das bedeutet:
 
 | Empfänger | Was | Wann |
 |---|---|---|
-| **Gewählter KI-Anbieter** (OpenAI oder Anthropic) | Der zu optimierende Inhalt – je nach Aktion der **gesamte Beitragsinhalt**, **ein Block** oder die **Markierung** – als HTML, dazu der Prompt des Inhaltstyps | Klick auf eine Optimierungs-Aktion |
-| **Gewählter KI-Anbieter** | Das **Bild** (ggf. verkleinert, Base64-kodiert), der **Dateiname** und die Sprache im Prompt | Bildanalyse, zweimal pro übernommenem Bild |
+| **Gewählter KI-Anbieter** (OpenAI oder Anthropic) | Der zu optimierende Inhalt – je nach Aktion der **gesamte Beitragsinhalt**, **ein Block** oder die **Markierung** – als HTML, dazu der Prompt des Inhaltstyps | Klick auf eine Optimierungs-Aktion oder Aufruf über den [KI-Zugriff](KI-Zugriff) |
+| **Gewählter KI-Anbieter** | Das **Bild** (ggf. verkleinert, Base64-kodiert), der **Dateiname** und die Sprache im Prompt | Bildanalyse, zweimal pro übernommenem Bild; über den [KI-Zugriff](KI-Zugriff) einmal pro Aufruf |
 | **Gewählter KI-Anbieter** | Nur der API-Schlüssel, zum Abruf der Modellliste | Aufruf der Einstellungsseite (höchstens alle 12 Stunden bzw. nach **Modelle aktualisieren**) |
 | **Dein Medien-Speicher** (z. B. CDN/S3) | Abruf der Bilddatei über ihre URL | Nur wenn die Datei nicht lokal liegt |
 | **GitHub** | Versionsabfrage | Update-Prüfung, siehe [Updates](Updates) |
 
-- Es wird **nichts automatisch** gesendet – jede KI-Anfrage beginnt mit einem Klick im Admin-Bereich.
+- Es wird **nichts automatisch** gesendet – jede KI-Anfrage beginnt mit einem Klick im Admin-Bereich oder mit
+  einem Aufruf über den [KI-Zugriff](KI-Zugriff), wenn du ihn in einem MCP-Plugin eingeschaltet hast.
 - **Keine Besucherdaten** deiner Website werden übertragen. Im Frontend bindet TextTune AI selbst
   nichts ein und setzt keine Cookies.
 - Titel, Auszug, Autor oder andere Metadaten eines Beitrags werden **nicht** gesendet.

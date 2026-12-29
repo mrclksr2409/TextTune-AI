@@ -3,6 +3,15 @@
 Die maßgebliche Fassung steht im [README](https://github.com/mrclksr2409/TextTune-AI#changelog).
 Für Versionen vor 1.0.5 gibt es keinen gepflegten Changelog.
 
+## 1.3.0 — 2026-12-29
+
+- **Neu:** [KI-Zugriff (MCP)](KI-Zugriff) – Bilder ohne Alt-Text finden, Bilder analysieren,
+  Bild-Metadaten speichern und Texte optimieren über die WordPress Abilities API (ab WordPress 6.9),
+  z. B. mit einem MCP-Plugin.
+- **Behoben:** Wird die Antwort der KI wegen Überlänge abgeschnitten, erscheint eine Fehlermeldung,
+  statt den Text durch die unvollständige Fassung zu ersetzen.
+- **Behoben:** Backslashes in Bild-Metadaten gehen beim Speichern der Bildanalyse nicht mehr verloren.
+
 ## 1.2.2 — 2026-11-08
 
 - **Geändert:** Plugin Update Checker auf v6.0 aktualisiert.

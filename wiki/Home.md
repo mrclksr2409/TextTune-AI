@@ -5,7 +5,7 @@
 **Mediathek** und schlägt Alt-Text, Titel, Beschriftung und Beschreibung vor. Als KI-Anbieter
 stehen **OpenAI** und **Anthropic (Claude)** zur Wahl.
 
-> Aktuelle Version: **1.2.1** · Voraussetzungen: WordPress 6.0+, PHP 7.4+, ein API-Schlüssel von
+> Aktuelle Version: **1.3.0** · Voraussetzungen: WordPress 6.0+, PHP 7.4+, ein API-Schlüssel von
 > OpenAI oder Anthropic · Autor: [Marcel Kaiser](https://github.com/mrclksr2409)
 
 ---
@@ -37,6 +37,7 @@ Bild in der Mediathek ──► „Bild analysieren“ ──► KI erzeugt Meta
 | [Einstellungen](Einstellungen) | Alle drei Tabs im Detail |
 | [KI-Anbieter und Modelle](KI-Anbieter-und-Modelle) | OpenAI/Anthropic, wie die Modellliste entsteht |
 | [Prompts](Prompts) | Prompts pro Inhaltstyp und die Bildanalyse-Vorlage |
+| [KI-Zugriff (MCP)](KI-Zugriff) | TextTune AI über eine KI wie Claude bedienen |
 
 ## Referenz
 
@@ -61,6 +62,7 @@ Bild in der Mediathek ──► „Bild analysieren“ ──► KI erzeugt Meta
 - **Bildanalyse (Vision)** – Alt-Text, Titel, Beschriftung und Beschreibung aus dem Bildinhalt, mit Vergleichsdialog „Aktuell ↔ Vorschlag“
 - **Massenaktion in der Mediathek** – viele Bilder nacheinander analysieren, mit wählbarer Strategie für bereits befüllte Felder
 - **OpenAI & Anthropic** – Modellliste wird direkt beim Anbieter abgerufen und 12 Stunden zwischengespeichert
+- **KI-Zugriff (MCP)** – Alt-Texte und Textoptimierung über ein MCP-Plugin nutzen, ab WordPress 6.9
 - **Verschlüsselter API-Schlüssel** – AES-256-CBC, Schlüssel abgeleitet aus den WordPress-Salts
 - **Automatische Updates** direkt vom GitHub-Branch `main`, optional vom Branch `beta`
 

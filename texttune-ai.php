@@ -3,7 +3,7 @@
  * Plugin Name: TextTune AI
  * Plugin URI:  https://github.com/mrclksr2409/TextTune-AI
  * Description: KI-gestützte Textoptimierung direkt im WordPress Block-Editor und Classic Editor. Unterstützt OpenAI und Anthropic.
- * Version:     1.2.2
+ * Version:     1.3.0
  * Author:      Marcel Kaiser
  * Author URI:  https://github.com/mrclksr2409
  * Text Domain: texttune-ai
@@ -56,7 +56,7 @@ if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 }
 
 if ( ! defined( 'TEXTTUNE_VERSION' ) ) {
-    define( 'TEXTTUNE_VERSION', '1.2.2' );
+    define( 'TEXTTUNE_VERSION', '1.3.0' );
 }
 if ( ! defined( 'TEXTTUNE_PLUGIN_DIR' ) ) {
     define( 'TEXTTUNE_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -97,6 +97,7 @@ try {
     require_once TEXTTUNE_PLUGIN_DIR . 'includes/class-texttune-image-analyzer.php';
     require_once TEXTTUNE_PLUGIN_DIR . 'includes/class-texttune-rest-api-vision.php';
     require_once TEXTTUNE_PLUGIN_DIR . 'includes/class-texttune-media-integration.php';
+    require_once TEXTTUNE_PLUGIN_DIR . 'includes/class-texttune-abilities.php';
 } catch ( \Throwable $e ) {
     $texttune_load_error = sprintf(
         '%s in %s:%d',
@@ -148,6 +149,9 @@ function texttune_ai_init() {
         // Initialize Vision REST API + media library integration.
         new TextTune_REST_API_Vision();
         new TextTune_Media_Integration();
+
+        // Register abilities for AI clients (WordPress 6.9+).
+        new TextTune_Abilities();
 
         // Initialize Plugin Update Checker for GitHub-based updates.
         if ( class_exists( \YahnisElsts\PluginUpdateChecker\v6\PucFactory::class ) ) {

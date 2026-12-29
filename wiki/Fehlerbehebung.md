@@ -166,9 +166,10 @@ Speichern prüfen – die Änderung ist erst nach dem Speichern dauerhaft.
 Der Prompt erlaubt es. *„Gib nur den optimierten Text zurück, ohne zusätzliche Erklärungen.“* im Prompt
 behalten (siehe [Prompts](Prompts)).
 
-### Text wird bei sehr langen Beiträgen abgeschnitten
+### „Der Text ist zu lang, die Antwort des KI-Dienstes wurde abgeschnitten“
 
-Bei Anthropic ist die Antwort auf 8192 Tokens begrenzt. Lange Beiträge blockweise optimieren.
+Bei Anthropic ist die Antwort auf 8192 Tokens begrenzt. Lange Beiträge blockweise optimieren. Bis
+Version 1.2.2 kam keine Meldung, sondern der Text wurde durch die unvollständige Fassung ersetzt.
 
 ---
 

@@ -11,6 +11,7 @@
 - [Einstellungen](Einstellungen)
 - [KI-Anbieter und Modelle](KI-Anbieter-und-Modelle)
 - [Prompts](Prompts)
+- [KI-Zugriff (MCP)](KI-Zugriff)
 
 **Referenz**
 - [Sicherheit & Datenschutz](Sicherheit-und-Datenschutz)

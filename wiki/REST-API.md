@@ -61,6 +61,7 @@ Siehe [Hooks und Filter](Hooks-und-Filter).
 | `texttune_openai_request_failed` / `texttune_anthropic_request_failed` | 502 | Verbindung zum Anbieter fehlgeschlagen |
 | `texttune_openai_api_error` / `texttune_anthropic_api_error` | 502 | Anbieter hat mit einem HTTP-Fehler geantwortet; die Meldung enthält Status und Text des Anbieters |
 | `texttune_openai_invalid_response` / `texttune_anthropic_invalid_response` | 502 | Antwort ohne Text |
+| `texttune_openai_truncated` / `texttune_anthropic_truncated` | 502 | Antwort wegen Überlänge abgeschnitten; Text in kleineren Abschnitten senden |
 
 ### Beispiel
 

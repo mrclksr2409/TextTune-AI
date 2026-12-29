@@ -33,7 +33,8 @@ TextTune-AI/
 │   ├── class-texttune-rest-api.php           POST /texttune/v1/optimize
 │   ├── class-texttune-image-analyzer.php     Bild laden/verkleinern, Antwort parsen, Sprachnamen
 │   ├── class-texttune-rest-api-vision.php    POST /texttune/v1/analyze-image
-│   └── class-texttune-media-integration.php  Button, Zeilen- und Massenaktion in der Mediathek
+│   ├── class-texttune-media-integration.php  Button, Zeilen- und Massenaktion in der Mediathek
+│   └── class-texttune-abilities.php          KI-Zugriff über die Abilities API (ab WordPress 6.9)
 ├── assets/
 │   ├── js/texttune-editor.js                 Block-Editor: Drei-Punkte-Menü + Block-Toolbar
 │   ├── js/texttune-classic-editor.js         TinyMCE-Plugin „texttune_ai“
